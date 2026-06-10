@@ -1,0 +1,43 @@
+{
+    "transaction_id": "T-1003",
+    "customer_id": "CU-001",
+    "decision": "APPROVE",
+    "confidence": 0.95,
+    "signals": [],
+    "evidence": {
+        "transaction_id": "T-1003",
+        "customer_id": "CU-001",
+        "signals": [],
+        "matched_policies": [],
+        "external_alert": null
+    },
+    "internal_policy_citations": [],
+    "external_threat_citation": null,
+    "explanation_customer": "La transacción fue aprobada porque no presenta señales relevantes de riesgo.",
+    "explanation_audit": {
+        "transaction_id": "T-1003",
+        "decision": "APPROVE",
+        "confidence": 0.95,
+        "signals_detected": [],
+        "internal_policies_applied": [],
+        "external_evidence": "No se encontraron alertas externas relevantes.",
+        "agent_route": [
+            "TransactionContextAgent",
+            "BehavioralPatternAgent",
+            "InternalPolicyAgent",
+            "ExternalThreatIntelAgent",
+            "EvidenceAggregationAgent",
+            "DecisionArbiterAgent",
+            "ExplainabilityAgent"
+        ]
+    },
+    "agent_route": [
+        "TransactionContextAgent",
+        "BehavioralPatternAgent",
+        "InternalPolicyAgent",
+        "ExternalThreatIntelAgent",
+        "EvidenceAggregationAgent",
+        "DecisionArbiterAgent",
+        "ExplainabilityAgent"
+    ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "merchant_id": "M-002",
+    "risk_level": "HIGH",
+    "summary": "Merchant con alerta reciente de fraude reportada por fuente externa."
+  },
+  {
+    "merchant_id": "M-004",
+    "risk_level": "MEDIUM",
+    "summary": "Merchant con comportamiento inusual en transacciones internacionales."
+  }
+]

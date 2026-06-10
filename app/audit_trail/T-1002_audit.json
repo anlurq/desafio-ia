@@ -1,0 +1,85 @@
+{
+    "transaction_id": "T-1002",
+    "customer_id": "CU-002",
+    "decision": "BLOCK",
+    "confidence": 0.9,
+    "signals": [
+        "Monto mayor a 3 veces el promedio habitual",
+        "Horario fuera del rango habitual"
+    ],
+    "evidence": {
+        "transaction_id": "T-1002",
+        "customer_id": "CU-002",
+        "signals": [
+            "Monto mayor a 3 veces el promedio habitual",
+            "Horario fuera del rango habitual"
+        ],
+        "matched_policies": [
+            {
+                "policy_id": "FP-01",
+                "rule": "# FP-01: Monto elevado fuera del comportamiento habitual\n\nCondición:\nCuando una transacción supera tres veces el promedio histórico del cliente y además ocurre fuera del horario habitual.\n\nAcción recomendada:\nCHALLENGE\n\nJustificación:\nLa operación presenta comportamiento atípico y requiere validación adicional.",
+                "decision": "CHALLENGE",
+                "version": "2025.1",
+                "retrieval_method": "RAG_FAISS",
+                "retrieval_source": "app/knowledge/fraud_policies.md"
+            }
+        ],
+        "external_alert": {
+            "merchant_id": "M-002",
+            "risk_level": "HIGH",
+            "summary": "Merchant con alerta reciente de fraude reportada por fuente externa."
+        }
+    },
+    "internal_policy_citations": [
+        {
+            "policy_id": "FP-01",
+            "rule": "# FP-01: Monto elevado fuera del comportamiento habitual\n\nCondición:\nCuando una transacción supera tres veces el promedio histórico del cliente y además ocurre fuera del horario habitual.\n\nAcción recomendada:\nCHALLENGE\n\nJustificación:\nLa operación presenta comportamiento atípico y requiere validación adicional.",
+            "decision": "CHALLENGE",
+            "version": "2025.1",
+            "retrieval_method": "RAG_FAISS",
+            "retrieval_source": "app/knowledge/fraud_policies.md"
+        }
+    ],
+    "external_threat_citation": {
+        "merchant_id": "M-002",
+        "risk_level": "HIGH",
+        "summary": "Merchant con alerta reciente de fraude reportada por fuente externa."
+    },
+    "explanation_customer": "La transacción fue bloqueada preventivamente por sospecha de fraude.",
+    "explanation_audit": {
+        "transaction_id": "T-1002",
+        "decision": "BLOCK",
+        "confidence": 0.9,
+        "signals_detected": [
+            "Monto mayor a 3 veces el promedio habitual",
+            "Horario fuera del rango habitual"
+        ],
+        "internal_policies_applied": [
+            {
+                "policy_id": "FP-01",
+                "rule": "# FP-01: Monto elevado fuera del comportamiento habitual\n\nCondición:\nCuando una transacción supera tres veces el promedio histórico del cliente y además ocurre fuera del horario habitual.\n\nAcción recomendada:\nCHALLENGE\n\nJustificación:\nLa operación presenta comportamiento atípico y requiere validación adicional.",
+                "decision": "CHALLENGE",
+                "version": "2025.1"
+            }
+        ],
+        "external_evidence": "Merchant con alerta reciente de fraude reportada por fuente externa.",
+        "agent_route": [
+            "TransactionContextAgent",
+            "BehavioralPatternAgent",
+            "ExternalThreatIntelAgent",
+            "InternalPolicyRAGAgent",
+            "EvidenceAggregationAgent",
+            "DecisionArbiterAgent"
+        ]
+    },
+    "agent_route": [
+        "TransactionContextAgent",
+        "BehavioralPatternAgent",
+        "ExternalThreatIntelAgent",
+        "InternalPolicyRAGAgent",
+        "EvidenceAggregationAgent",
+        "DecisionArbiterAgent",
+        "ExplainabilityAgent"
+    ],
+    "orchestration_framework": "LangGraph"
+}

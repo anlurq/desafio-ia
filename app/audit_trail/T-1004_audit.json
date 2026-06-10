@@ -1,0 +1,81 @@
+{
+    "transaction_id": "T-1004",
+    "customer_id": "CU-002",
+    "decision": "ESCALATE_TO_HUMAN",
+    "confidence": 0.8,
+    "signals": [
+        "País no habitual",
+        "Dispositivo no habitual"
+    ],
+    "evidence": {
+        "transaction_id": "T-1004",
+        "customer_id": "CU-002",
+        "signals": [
+            "País no habitual",
+            "Dispositivo no habitual"
+        ],
+        "matched_policies": [
+            {
+                "policy_id": "FP-02",
+                "rule": "Transacción internacional y dispositivo nuevo",
+                "decision": "ESCALATE_TO_HUMAN",
+                "version": "2025.1"
+            }
+        ],
+        "external_alert": {
+            "merchant_id": "M-004",
+            "risk_level": "MEDIUM",
+            "summary": "Merchant con comportamiento inusual en transacciones internacionales."
+        }
+    },
+    "internal_policy_citations": [
+        {
+            "policy_id": "FP-02",
+            "rule": "Transacción internacional y dispositivo nuevo",
+            "decision": "ESCALATE_TO_HUMAN",
+            "version": "2025.1"
+        }
+    ],
+    "external_threat_citation": {
+        "merchant_id": "M-004",
+        "risk_level": "MEDIUM",
+        "summary": "Merchant con comportamiento inusual en transacciones internacionales."
+    },
+    "explanation_customer": "La transacción será revisada por un analista debido a señales que requieren validación humana.",
+    "explanation_audit": {
+        "transaction_id": "T-1004",
+        "decision": "ESCALATE_TO_HUMAN",
+        "confidence": 0.8,
+        "signals_detected": [
+            "País no habitual",
+            "Dispositivo no habitual"
+        ],
+        "internal_policies_applied": [
+            {
+                "policy_id": "FP-02",
+                "rule": "Transacción internacional y dispositivo nuevo",
+                "decision": "ESCALATE_TO_HUMAN",
+                "version": "2025.1"
+            }
+        ],
+        "external_evidence": "Merchant con comportamiento inusual en transacciones internacionales.",
+        "agent_route": [
+            "TransactionContextAgent",
+            "BehavioralPatternAgent",
+            "InternalPolicyAgent",
+            "ExternalThreatIntelAgent",
+            "EvidenceAggregationAgent",
+            "DecisionArbiterAgent",
+            "ExplainabilityAgent"
+        ]
+    },
+    "agent_route": [
+        "TransactionContextAgent",
+        "BehavioralPatternAgent",
+        "InternalPolicyAgent",
+        "ExternalThreatIntelAgent",
+        "EvidenceAggregationAgent",
+        "DecisionArbiterAgent",
+        "ExplainabilityAgent"
+    ]
+}

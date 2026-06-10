@@ -1,0 +1,20 @@
+[
+  {
+    "policy_id": "FP-01",
+    "rule": "Monto mayor a 3 veces el promedio habitual y horario fuera de rango",
+    "decision": "CHALLENGE",
+    "version": "2025.1"
+  },
+  {
+    "policy_id": "FP-02",
+    "rule": "Transacción internacional y dispositivo nuevo",
+    "decision": "ESCALATE_TO_HUMAN",
+    "version": "2025.1"
+  },
+  {
+    "policy_id": "FP-03",
+    "rule": "Monto extremadamente alto y múltiples señales de riesgo",
+    "decision": "BLOCK",
+    "version": "2025.1"
+  }
+]

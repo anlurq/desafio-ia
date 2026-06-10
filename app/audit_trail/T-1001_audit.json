@@ -1,0 +1,73 @@
+{
+    "transaction_id": "T-1001",
+    "customer_id": "CU-001",
+    "decision": "CHALLENGE",
+    "confidence": 0.75,
+    "signals": [
+        "Monto mayor a 3 veces el promedio habitual",
+        "Horario fuera del rango habitual"
+    ],
+    "evidence": {
+        "transaction_id": "T-1001",
+        "customer_id": "CU-001",
+        "signals": [
+            "Monto mayor a 3 veces el promedio habitual",
+            "Horario fuera del rango habitual"
+        ],
+        "matched_policies": [
+            {
+                "policy_id": "FP-01",
+                "rule": "Monto mayor a 3 veces el promedio habitual y horario fuera de rango",
+                "decision": "CHALLENGE",
+                "version": "2025.1"
+            }
+        ],
+        "external_alert": null
+    },
+    "internal_policy_citations": [
+        {
+            "policy_id": "FP-01",
+            "rule": "Monto mayor a 3 veces el promedio habitual y horario fuera de rango",
+            "decision": "CHALLENGE",
+            "version": "2025.1"
+        }
+    ],
+    "external_threat_citation": null,
+    "explanation_customer": "La transacción requiere validación adicional porque presenta señales inusuales.",
+    "explanation_audit": {
+        "transaction_id": "T-1001",
+        "decision": "CHALLENGE",
+        "confidence": 0.75,
+        "signals_detected": [
+            "Monto mayor a 3 veces el promedio habitual",
+            "Horario fuera del rango habitual"
+        ],
+        "internal_policies_applied": [
+            {
+                "policy_id": "FP-01",
+                "rule": "Monto mayor a 3 veces el promedio habitual y horario fuera de rango",
+                "decision": "CHALLENGE",
+                "version": "2025.1"
+            }
+        ],
+        "external_evidence": "No se encontraron alertas externas relevantes.",
+        "agent_route": [
+            "TransactionContextAgent",
+            "BehavioralPatternAgent",
+            "InternalPolicyAgent",
+            "ExternalThreatIntelAgent",
+            "EvidenceAggregationAgent",
+            "DecisionArbiterAgent",
+            "ExplainabilityAgent"
+        ]
+    },
+    "agent_route": [
+        "TransactionContextAgent",
+        "BehavioralPatternAgent",
+        "InternalPolicyAgent",
+        "ExternalThreatIntelAgent",
+        "EvidenceAggregationAgent",
+        "DecisionArbiterAgent",
+        "ExplainabilityAgent"
+    ]
+}
